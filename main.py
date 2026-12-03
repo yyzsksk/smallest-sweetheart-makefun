@@ -1,16 +1,17 @@
 import json,os,re
-M='happy yay sad hug tired nap anxious safe angry vent excited hype lonely alone bored game'.split()
-W=lambda s:re.findall(r'[^\W_]+',s)
+M='hap yay sad hug tir nap anx safe ang vent exc hype lon alone bor game'.split()
+W=lambda s:re.findall(r'\w+',s)
 N=lambda w:[x for x in w if x!='I'and x[0].isupper()]
-I=os.getenv('MAKEFUN_INPUT_DIR')or'/input'
-O=os.getenv('MAKEFUN_OUTPUT_DIR')or'/output'
+G=os.getenv
+I=G('MAKEFUN_INPUT_DIR')or'/input'
+O=G('MAKEFUN_OUTPUT_DIR')or'/output'
 f=os.listdir(I)[0]
 n,o,h,s=json.load(open(I+'/'+f)).values()
-m={x.lower()for x in W(s)if len(x)>2}
+m={x.lower()for x in W(s)if x[2:]}
 r=[]
 for l in h:
  if l[0]=='u':
   t=W(l[6:])
   if set(map(str.lower,t))&m:r+=N(t)
-p=', '.join([M[M.index(o)+1],n,'dear']+r)+'.'
+p=', '.join([M[M.index(o[:3])+1],n,'dear']+r)+'.'
 open(O+'/'+f[:-2]+'out','w').write(json.dumps({'reply':p,'remember':N(W(s))}))
