@@ -11,6 +11,6 @@ r=[]
 for l in h:
  if l[0]=='u':
   t=W(l[6:])
-  if any(x.lower()in m for x in t):r+=N(t)
+  if set(map(str.lower,t))&m:r+=N(t)
 p=', '.join([M[M.index(o)+1],n,'dear']+r)+'.'
-open(O+'/'+f[:-3]+'.out','w').write(json.dumps({'reply':p,'remember':N(W(s))}))
+open(O+'/'+f[:-2]+'out','w').write(json.dumps({'reply':p,'remember':N(W(s))}))
